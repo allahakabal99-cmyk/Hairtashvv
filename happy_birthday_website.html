@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd6e0, #e0c3fc);
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 40px;
+      border-radius: 25px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    .cake {
+      margin: 20px auto;
+      width: 120px;
+      height: 120px;
+      position: relative;
+    }
+
+    .layer {
+      width: 120px;
+      height: 40px;
+      background: #ff9aa2;
+      border-radius: 12px;
+      position: absolute;
+    }
+
+    .layer:nth-child(1) { top: 60px; }
+    .layer:nth-child(2) { top: 30px; background: #ffb7b2; }
+    .layer:nth-child(3) { top: 0; background: #ffdac1; }
+
+    .candle {
+      width: 10px;
+      height: 30px;
+      background: white;
+      position: absolute;
+      top: -30px;
+      left: 55px;
+      border-radius: 5px;
+    }
+
+    .flame {
+      width: 10px;
+      height: 15px;
+      background: #ffd166;
+      border-radius: 50%;
+      position: absolute;
+      top: -15px;
+      animation: flicker 0.4s infinite alternate;
+    }
+
+    @keyframes flicker {
+      from { transform: scale(1); opacity: 1; }
+      to { transform: scale(1.3); opacity: 0.6; }
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 40px;
+      height: 60px;
+      background: pink;
+      border-radius: 50%;
+      animation: floatUp 8s infinite ease-in;
+      opacity: 0.7;
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      width: 2px;
+      height: 40px;
+      background: white;
+      top: 60px;
+      left: 50%;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-120vh); opacity: 0; }
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff6b81;
+      font-size: 20px;
+      animation: floatHeart 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatHeart {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 12px;
+      background: white;
+      color: #ff6b81;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ffe6ea;
+    }
+
+    #message {
+      margin-top: 20px;
+      font-size: 1.3em;
+      min-height: 24px;
+    }
+  
+
+    .panda {
+      position: absolute;
+      bottom: 10px;
+      right: 20px;
+      font-size: 60px;
+      animation: pandaBounce 2s infinite;
+    }
+
+    @keyframes pandaBounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+</style>
+</head>
+<body>
+
+  <!-- Balloons -->
+  <div class="balloon" style="left:10%; animation-delay:0s;"></div>
+  <div class="balloon" style="left:30%; background:#cdb4db; animation-delay:2s;"></div>
+  <div class="balloon" style="left:50%; background:#ffc8dd; animation-delay:4s;"></div>
+  <div class="balloon" style="left:70%; background:#bde0fe; animation-delay:1s;"></div>
+  <div class="balloon" style="left:90%; background:#a2d2ff; animation-delay:3s;"></div>
+
+  <!-- Hearts -->
+  <div class="heart" style="left:20%; animation-delay:1s;">💖</div>
+  <div class="heart" style="left:40%; animation-delay:3s;">💗</div>
+  <div class="heart" style="left:60%; animation-delay:2s;">💕</div>
+  <div class="heart" style="left:80%; animation-delay:4s;">💘</div>
+
+  <div class="card">
+    <h1>🎂 hairtai shvv💕😍😘</h1>
+
+    <div class="cake">
+      <div class="layer"></div>
+      <div class="layer"></div>
+      <div class="layer"></div>
+      <div class="candle" onclick="blowCandle()">
+        <div class="flame" id="flame"></div>
+      </div>
+    </div>
+
+    <p>Hurhun nz ohindoo tursun udriin mendd hurgey 🎂😘❤️</p>
+    <button onclick="showMessage()">Open Surprise 🎁</button>
+    <p id="message"></p>
+  </div>
+
+  <script>
+    function showMessage() {
+      let text = "Nadtai uyrheech ❤️";
+      let i = 0;
+      let msg = document.getElementById('message');
+      msg.innerHTML = '';
+
+      let interval = setInterval(() => {
+        if (i < text.length) {
+          msg.innerHTML += text[i];
+          i++;
+        } else {
+          clearInterval(interval);
+        }
+      }, 80);
+    }
+
+    function blowCandle() {
+      document.getElementById('flame').style.display = 'none';
+    }
+  </script>
+
+  <div class="panda">🐼</div>
+</body>
+</html>
